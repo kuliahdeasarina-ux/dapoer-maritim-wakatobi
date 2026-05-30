@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dapoer Maritim Wakatobi</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="logo">
+            🌊 Dapoer Maritim Wakatobi
+        </div>
+
+        <nav>
+            <a href="#home">Beranda</a>
+            <a href="#menu">Menu</a>
+            <a href="#tentang">Tentang</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
+
+        <div class="cart-icon" onclick="toggleCart()">
+            🛒 <span id="cart-count">0</span>
+        </div>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+        <div class="overlay">
+            <h1>Wisata Kuliner Laut Khas Wakatobi</h1>
+
+            <p>
+                Nikmati seafood segar dengan cita rasa khas Nusantara
+                sambil menikmati suasana maritim yang memukau.
+            </p>
+
+            <a href="#menu" class="btn-hero">
+                Pesan Sekarang
+            </a>
+        </div>
+    </section>
+
+    <!-- SEARCH -->
+
+    <section class="search-section">
+
+        <h2>Menu Pilihan</h2>
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari menu..."
+            onkeyup="searchMenu()"
+        >
+
+        <div class="category-buttons">
+
+            <button onclick="filterMenu('all')">
+                Semua
+            </button>
+
+            <button onclick="filterMenu('ikan')">
+                Ikan
+            </button>
+
+            <button onclick="filterMenu('cumi')">
+                Cumi
+            </button>
+
+            <button onclick="filterMenu('udang')">
+                Udang
+            </button>
+
+            <button onclick="filterMenu('kepiting')">
+                Kepiting
+            </button>
+
+            <button onclick="filterMenu('minuman')">
+                Minuman
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- MENU -->
+
+    <section class="menu-container" id="menu">
+
+        <!-- IKAN BAKAR -->
+
+        <div class="menu-card ikan">
+
+            <img src="images/ikan-bakar.jpg" alt="Ikan Bakar">
+
+            <h3>Ikan Bakar Wakatobi</h3>
+
+            <p>
+                Ikan segar dibakar dengan bumbu khas maritim.
+            </p>
+
+            <div class="price">
+                Rp 35.000
+            </div>
+
+            <button onclick="addToCart('Ikan Bakar Wakatobi',35000)">
+                Tambah
+            </button>
+
+        </div>
+
+        <!-- CUMI -->
+
+        <div class="menu-card cumi">
+
+            <img src="images/cumi-bakar.jpg" alt="Cumi">
+
+            <h3>Cumi Bakar</h3>
+
+            <p>
+                Cumi segar dengan saus spesial.
+            </p>
+
+            <div class="price">
+                Rp 40.000
+            </div>
+
+            <button onclick="addToCart('Cumi Bakar',40000)">
+                Tambah
+            </button>
+
+        </div>
+
+        <!-- UDANG -->
+
+        <div class="menu-card udang">
+
+            <img src="images/udang-bakar.jpg" alt="Udang">
+
+            <h3>Udang Bakar</h3>
+
+            <p>
+                Udang pilihan dengan aroma bakaran premium.
+            </p>
+
+            <div class="price">
+                Rp 45.000
+            </div>
+
+            <button onclick="addToCart('Udang Bakar',45000)">
+                Tambah
+            </button>
+
+        </div>
+
+        <!-- KEPITING -->
+
+        <div class="menu-card kepiting">
+
+            <img src="images/kepiting-saos.jpg" alt="Kepiting">
+
+            <h3>Kepiting Saus Padang</h3>
+
+            <p>
+                Kepiting segar dengan saus padang pedas.
+            </p>
+
+            <div class="price">
+                Rp 75.000
+            </div>
+
+            <button onclick="addToCart('Kepiting Saus Padang',75000)">
+                Tambah
+            </button>
+
+        </div>
+
+        <!-- NASI GORENG -->
+
+        <div class="menu-card ikan">
+
+            <img src="images/nasi-goreng-seafood.jpg" alt="Nasi Goreng">
+
+            <h3>Nasi Goreng Seafood</h3>
+
+            <p>
+                Nasi goreng dengan topping seafood lengkap.
+            </p>
+
+            <div class="price">
+                Rp 30.000
+            </div>
+
+            <button onclick="addToCart('Nasi Goreng Seafood',30000)">
+                Tambah
+            </button>
+
+        </div>
+
+        <!-- ES KELAPA -->
+
+        <div class="menu-card minuman">
+
+            <img src="images/es-kelapa.jpg" alt="Es Kelapa">
+
+            <h3>Es Kelapa Muda</h3>
+
+            <p>
+                Minuman segar khas pantai tropis.
+            </p>
+
+            <div class="price">
+                Rp 12.000
+            </div>
+
+            <button onclick="addToCart('Es Kelapa Muda',12000)">
+                Tambah
+            </button>
+
+        </div>
+
+        <!-- JUS -->
+
+        <div class="menu-card minuman">
+
+            <img src="images/jus-alpukat.jpg" alt="Jus Alpukat">
+
+            <h3>Jus Alpukat</h3>
+
+            <p>
+                Alpukat segar dengan rasa creamy.
+            </p>
+
+            <div class="price">
+                Rp 15.000
+            </div>
+
+            <button onclick="addToCart('Jus Alpukat',15000)">
+                Tambah
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- FLOATING CART -->
+
+    <div class="cart-panel" id="cartPanel">
+
+        <h2>Keranjang</h2>
+
+        <div id="cart-items">
+
+        </div>
+
+        <div class="cart-total">
+            Total:
+            <span id="cart-total">
+                Rp 0
+            </span>
+        </div>
+
+        <button class="checkout-btn" onclick="checkoutWhatsApp()">
+            Checkout WhatsApp
+        </button>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer id="kontak">
+
+        <h3>Dapoer Maritim Wakatobi</h3>
+
+        <p>
+            Kuliner seafood terbaik dengan cita rasa khas Wakatobi.
+        </p>
+
+        <p>
+            © 2026 Dapoer Maritim Wakatobi
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+<!-- ==========================
+     TENTANG KAMI
+========================== -->
+
+<section id="tentang" class="tentang">
+
+    <div class="tentang-container">
+
+        <div class="tentang-text">
+
+            <h2>Tentang Dapoer Maritim Wakatobi</h2>
+
+            <p>
+                Dapoer Maritim Wakatobi merupakan restoran yang menghadirkan
+                berbagai hidangan laut segar khas Wakatobi dengan cita rasa
+                Nusantara yang autentik.
+            </p>
+
+            <p>
+                Kami berkomitmen menyajikan makanan berkualitas dengan bahan
+                pilihan langsung dari hasil laut terbaik untuk memberikan
+                pengalaman kuliner yang tak terlupakan.
+            </p>
+
+            <p>
+                Nikmati keindahan wisata kuliner Wakatobi bersama keluarga,
+                sahabat, maupun rekan kerja dalam suasana yang nyaman dan
+                bernuansa maritim.
+            </p>
+
+        </div>
+
+        <div class="tentang-image">
+
+            <img src="images/restoran.jpg" alt="Restoran">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================
+     KONTAK
+========================== -->
+
+<section id="kontak" class="kontak">
+
+    <h2>Hubungi Kami</h2>
+
+    <div class="kontak-container">
+
+        <div class="kontak-card">
+
+            <h3>📍 Alamat</h3>
+
+            <p>
+                Jl. Pantai Marina Wakatobi,
+                Sulawesi Tenggara
+            </p>
+
+        </div>
+
+        <div class="kontak-card">
+
+            <h3>📞 Telepon</h3>
+
+            <p>
+                0853-9893-2325
+            </p>
+
+        </div>
+
+        <div class="kontak-card">
+
+            <h3>📧 Email</h3>
+
+            <p>
+                info@dapoermaritim.com
+            </p>
+
+        </div>
+
+        <div class="kontak-card">
+
+            <h3>🕒 Jam Operasional</h3>
+
+            <p>
+                Setiap Hari
+                <br>
+                09.00 - 22.00 WITA
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
